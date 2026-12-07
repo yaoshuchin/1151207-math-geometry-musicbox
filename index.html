@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-font="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1151207 數學科－八音盒與立體展開圖｜跨域手作到 AI 生成數學教案</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="wood-teal">
+
+  <!-- 內部資源門禁保護 -->
+  <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card" id="authCard">
+      <div class="auth-badge">🔒 內部資源門禁保護</div>
+      <h2 id="authTitle">1151207 數學科研習成果網</h2>
+      <p class="auth-sub">請輸入通行金鑰以開啟完整簡報、實作相簿與教學資源</p>
+      <form id="authForm" class="auth-input-group" autocomplete="off">
+        <input type="password" id="authInput" placeholder="請輸入存取金鑰" aria-label="存取金鑰" required />
+        <button type="submit" class="auth-btn">通行驗證</button>
+      </form>
+      <div class="auth-error" id="authError" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- 頂部階層式導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-area">
+          <div class="brand-icon" aria-hidden="true">🎵</div>
+          <div>
+            <div class="brand-title">1151207 數學科－八音盒與立體展開圖</div>
+            <div class="brand-sub">跨域手作到 AI 生成數學教案｜講師：姚述勤｜主辦：南投國中</div>
+          </div>
+        </div>
+
+        <div class="utility-bar">
+          <!-- 字體縮放 -->
+          <div class="util-group" aria-label="字體大小">
+            <span class="util-label">字級</span>
+            <button class="util-btn active" data-font-btn="medium">中</button>
+            <button class="util-btn" data-font-btn="large">大</button>
+            <button class="util-btn" data-font-btn="xlarge">特大</button>
+          </div>
+
+          <!-- 四色布景 -->
+          <div class="util-group" aria-label="布景主題">
+            <span class="util-label">布景</span>
+            <button class="theme-dot active" data-theme-btn="wood-teal" title="溫潤茶綠" style="background:#0f766e;"></button>
+            <button class="theme-dot" data-theme-btn="maker-blue" title="創客科技藍" style="background:#1d4ed8;"></button>
+            <button class="theme-dot" data-theme-btn="clean-light" title="清爽簡報白" style="background:#64748b;"></button>
+            <button class="theme-dot" data-theme-btn="dark-pro" title="深夜防眩黑" style="background:#0f172a;"></button>
+          </div>
+
+          <!-- 水晶音樂盒播放器 -->
+          <div class="util-group" aria-label="水晶音樂盒">
+            <button class="util-btn" id="musicToggleBtn" title="播放或暫停八音盒音樂">▶ 音樂盒</button>
+            <select class="music-select" id="musicTrackSelect" aria-label="選擇曲目">
+              <option value="0">清晨微風</option>
+              <option value="1">幾何圓舞</option>
+              <option value="2">溫潤木韻</option>
+              <option value="3">星空旋鈕</option>
+            </select>
+            <button class="util-btn" id="musicMuteBtn" title="靜音切換">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二行：4+1 功能分頁 -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="tabHub" role="tab">🏛️ 研習總覽</button>
+        <button class="nav-tab" data-tab="tabResults" role="tab">🌟 A. 成果網頁</button>
+        <button class="nav-tab" data-tab="tabQA" role="tab">🎯 B. 問答模式</button>
+        <button class="nav-tab" data-tab="tabDeck" role="tab">📽️ C. 簡報模式</button>
+        <button class="nav-tab" data-tab="tabQR" role="tab">📱 QR 分享</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== 1. 研習總覽 (Hub) ==================== -->
+    <section class="tab-panel active" id="tabHub">
+      <div class="section-card">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge-row">
+              <span class="pill-badge">📅 115年12月7日</span>
+              <span class="pill-badge">🏫 主辦：南投國中</span>
+              <span class="pill-badge accent">👨‍🏫 講師：姚述勤</span>
+            </div>
+            <h1 class="hero-title">八音盒－立體展開圖與 AI 教案生成</h1>
+            <div class="hero-subtitle">跨域手作到 AI 生成數學教案</div>
+            <div class="hero-story">
+              <strong>【手作療癒！數學幾何遇到音樂盒 🎵✨】</strong><br />
+              誰說數學很枯燥？這場研習將<strong>正方體展開圖、表面積與板材切角計算</strong>融入實作，帶大家親手組裝八音盒！從精密對齊蝴蝶扣與螺絲，到用雷雕機刻印專屬圖案，最後塗上天然亞麻仁油與蜂蠟保養木質，完美結合數學理論與創客美學。看著自己組裝完成的八音盒發出美妙音樂，充滿療癒感與滿滿成就感！💪
+            </div>
+            <div class="tag-list">
+              <span class="hash-tag">#數學幾何</span>
+              <span class="hash-tag">#八音盒手作</span>
+              <span class="hash-tag">#創客教育</span>
+              <span class="hash-tag">#雷射雕刻</span>
+              <span class="hash-tag">#療癒手作</span>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-btn" data-slide="1">📽️ 立即瀏覽 21 頁簡報</button>
+              <button class="secondary-btn" onclick="switchTab('tabResults')">📸 查看 25 張實作花絮</button>
+            </div>
+          </div>
+
+          <div class="poster-frame" onclick="openLightbox('assets/poster.png', '八音盒－立體展開圖與 AI 教案生成研習海報')">
+            <img src="assets/poster.png" alt="八音盒立體展開與AI教案海報" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">📚 五大核心課程大綱</h2>
+        <p class="section-desc">從幾何展開理論出發，串聯精密木工組裝、數位雷雕、木質保養與機芯創客，點選任一單元可直接跳轉對應簡報頁。</p>
+        <div class="outline-grid">
+          <div class="outline-card">
+            <div>
+              <span class="outline-num">1</span>
+              <h3 style="margin-top:0.5rem;">幾何與立體展開</h3>
+              <p>正方體展開圖、表面積公式 S = 6s² 與板材厚度切角計算。</p>
+            </div>
+            <button class="jump-slide-btn" data-slide="3">查看簡報 P.3 ➔</button>
+          </div>
+          <div class="outline-card">
+            <div>
+              <span class="outline-num">2</span>
+              <h3 style="margin-top:0.5rem;">木構件精密組裝</h3>
+              <p>水平基準線、對角線預鎖留微調空間、磁吸起子與蝴蝶扣校準。</p>
+            </div>
+            <button class="jump-slide-btn" data-slide="7">查看簡報 P.7 ➔</button>
+          </div>
+          <div class="outline-card">
+            <div>
+              <span class="outline-num">3</span>
+              <h3 style="margin-top:0.5rem;">雷雕數位加工</h3>
+              <p>引入雷射雕刻機，10 秒鐘在木質盒蓋刻印專屬幾何或文字圖騰。</p>
+            </div>
+            <button class="jump-slide-btn" data-slide="15">查看簡報 P.15 ➔</button>
+          </div>
+          <div class="outline-card">
+            <div>
+              <span class="outline-num">4</span>
+              <h3 style="margin-top:0.5rem;">手工打磨保養</h3>
+              <p>砂紙邊角拋光去除毛刺，塗抹天然亞麻仁油與蜂蠟防潮護木。</p>
+            </div>
+            <button class="jump-slide-btn" data-slide="12">查看簡報 P.12 ➔</button>
+          </div>
+          <div class="outline-card">
+            <div>
+              <span class="outline-num">5</span>
+              <h3 style="margin-top:0.5rem;">機芯整合創客</h3>
+              <p>機芯安裝與齒輪順暢度檢核，結合 AI 生成教案延伸課堂應用。</p>
+            </div>
+            <button class="jump-slide-btn" data-slide="11">查看簡報 P.11 ➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. A. 成果網頁 & 實作相簿 ==================== -->
+    <section class="tab-panel" id="tabResults">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">21 頁</div>
+          <div class="kpi-label">完整教學與實作簡報</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">5 大模組</div>
+          <div class="kpi-label">幾何 × 雷雕 × 木工 × AI</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">25 張</div>
+          <div class="kpi-label">研習現場實作高畫質影像</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">100%</div>
+          <div class="kpi-label">親手組裝發聲療癒體驗</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">🌟 四大關鍵面向成果彙整</h2>
+        <p class="section-desc">每張面向卡片均配置「查看簡報」雙向連動按鈕，協助快速對照簡報頁面與實作細節。</p>
+        <div class="aspects-grid">
+          <div class="aspect-card">
+            <div>
+              <h3>📐 面向一：平面到立體的數學轉化</h3>
+              <ul>
+                <li>將抽象的<strong>正方體展開圖</strong>轉為實體木板構件。</li>
+                <li>結合表面積與板材厚度（切角／公差）計算，深化空間感。</li>
+                <li>延伸以 AI 輔助生成分級數學探究教案。</li>
+              </ul>
+            </div>
+            <button class="jump-slide-btn" data-slide="3">查看簡報 P.3 ➔</button>
+          </div>
+
+          <div class="aspect-card">
+            <div>
+              <h3>🔧 面向二：五金鎖固與水平校準工藝</h3>
+              <ul>
+                <li>採用<strong>對角線預鎖固定</strong>，先鎖七分緊並預留微調空間。</li>
+                <li>零件壓在基準水平線，確保蝴蝶扣與鉸鏈靠同一側不偏移。</li>
+                <li>善用磁吸螺絲起子，提升細小螺絲組裝效率。</li>
+              </ul>
+            </div>
+            <button class="jump-slide-btn" data-slide="8">查看簡報 P.8 ➔</button>
+          </div>
+
+          <div class="aspect-card">
+            <div>
+              <h3>⚡ 面向三：雷雕數位加工客製美學</h3>
+              <ul>
+                <li>運用雷射雕刻機精準切削與表面紋樣刻印。</li>
+                <li>約 10 秒即可完成專屬幾何圖案或個人簽名刻畫。</li>
+                <li>兼顧數位製造速度與木藝作品質感。</li>
+              </ul>
+            </div>
+            <button class="jump-slide-btn" data-slide="15">查看簡報 P.15 ➔</button>
+          </div>
+
+          <div class="aspect-card">
+            <div>
+              <h3>🪵 面向四：打磨保養與機芯整合</h3>
+              <ul>
+                <li>確實打磨所有銳利邊角毛刺，確保握持安全不刮手。</li>
+                <li>以天然<strong>亞麻仁油＋蜂蠟</strong>均勻推塗滋養木材、防潮提亮。</li>
+                <li>整合發條機芯並測試蓋子開合與旋律共鳴。</li>
+              </ul>
+            </div>
+            <button class="jump-slide-btn" data-slide="14">查看簡報 P.14 ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">🗺️ 手作八音盒圖解指南（點擊可放大）</h2>
+        <div class="infographic-grid">
+          <div class="info-box" onclick="openLightbox('assets/infographic_1.png', '手作數學八音盒：組裝與保養指南')">
+            <img src="assets/infographic_1.png" alt="手作數學八音盒組裝與保養指南" />
+            <div class="info-caption">圖解一：組裝對齊、木質塗裝與幾何延伸應用</div>
+          </div>
+          <div class="info-box" onclick="openLightbox('assets/infographic_2.png', '數學八音盒手作與組裝全指南')">
+            <img src="assets/infographic_2.png" alt="數學八音盒手作與組裝全指南" />
+            <div class="info-caption">圖解二：展開圖計算、五金微調技巧與蜂蠟塗裝步驟</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">📸 研習實作攝影輪播（共 25 張）</h2>
+        <p class="section-desc">完整紀錄研習現場從構件對位、雷雕加工、砂磨推油到成品合影的珍貴瞬間。</p>
+        <div class="gallery-viewer">
+          <div class="gallery-main-wrap">
+            <img id="galleryMainImg" src="gallery/photo_01.jpg" alt="研習實作照片" />
+            <button class="gallery-nav-btn prev" id="galleryPrevBtn" aria-label="上一張">‹</button>
+            <button class="gallery-nav-btn next" id="galleryNextBtn" aria-label="下一張">›</button>
+          </div>
+          <div class="gallery-caption-bar">
+            <span id="galleryCaptionText">幾何展開與八音盒木構件講解</span>
+            <span id="galleryCounterText">1 / 25</span>
+          </div>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. B. 問答模式 (Q&A) ==================== -->
+    <section class="tab-panel" id="tabQA">
+      <div class="section-card">
+        <h2 class="section-title">🎯 研習常見問答與教學關鍵 Q&A</h2>
+        <p class="section-desc">彙整現場教師與學員最常詢問的數學理論融合、木工組裝訣竅與數位工具應用，點擊題目可展開重點解答並直達簡報頁面。</p>
+
+        <div class="qa-list">
+          <div class="qa-item open">
+            <button class="qa-question">
+              <span>Q1：如何將「正方體展開圖與表面積」自然融入八音盒手作課程？</span>
+              <span class="qa-arrow">▼</span>
+            </button>
+            <div class="qa-answer">
+              <p>課程先引導學生觀察平面 <span class="kw-highlight">正方體展開圖</span> 的六個面如何折疊成密閉盒體，並考量 <span class="kw-highlight">木板厚度與接縫公差</span>，實際計算所需表面積與切角尺寸，讓抽象幾何公式立刻成為做得出、聽得到的實體作品。</p>
+              <button class="jump-slide-btn" style="margin-top:0.7rem;" data-slide="3">查看簡報對應頁 P.3 ➔</button>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button class="qa-question">
+              <span>Q2：為什麼鎖細小螺絲與蝴蝶扣時，強調「千萬不要一次鎖到底」？</span>
+              <span class="qa-arrow">▼</span>
+            </button>
+            <div class="qa-answer">
+              <p>木構件與五金件若一次鎖死，很容易發生歪斜或蓋子卡住。正確做法是壓在 <span class="kw-highlight">同一水平基準線</span> 上，先採 <span class="kw-highlight">對角線預鎖並預留微調空間</span>，確認上下左右對齊且開合順暢後，再輕柔鎖緊四個角，避免木材裂開。</p>
+              <button class="jump-slide-btn" style="margin-top:0.7rem;" data-slide="8">查看簡報對應頁 P.8 ➔</button>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button class="qa-question">
+              <span>Q3：雷射雕刻機在國中數學／創客課堂中扮演什麼角色？</span>
+              <span class="qa-arrow">▼</span>
+            </button>
+            <div class="qa-answer">
+              <p>雷雕機不僅能精準切割板材，還能在 <span class="kw-highlight">約 10 秒內</span> 於木頭或玻璃材質上刻印 <span class="kw-highlight">專屬幾何圖騰或個人文字</span>，大幅提升作品辨識度與學習動機，讓科技加工與手作溫度完美融合。</p>
+              <button class="jump-slide-btn" style="margin-top:0.7rem;" data-slide="15">查看簡報對應頁 P.15 ➔</button>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button class="qa-question">
+              <span>Q4：打磨與塗抹亞麻仁油、蜂蠟的實作意義是什麼？</span>
+              <span class="qa-arrow">▼</span>
+            </button>
+            <div class="qa-answer">
+              <p>徹底打磨邊角可 <span class="kw-highlight">去除毛刺避免刮傷雙手</span>；塗抹天然 <span class="kw-highlight">亞麻仁油與蜂蠟</span> 則能滋養木纖維、形成防潮保護膜並提升溫潤手感，培養學員「魔鬼藏在細節裡」的職人態度。</p>
+              <button class="jump-slide-btn" style="margin-top:0.7rem;" data-slide="12">查看簡報對應頁 P.12 ➔</button>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button class="qa-question">
+              <span>Q5：從手作體驗如何延伸到「AI 生成數學教案」？</span>
+              <span class="qa-arrow">▼</span>
+            </button>
+            <div class="qa-answer">
+              <p>教師可將本研習的 <span class="kw-highlight">盒體尺寸、表面積計算與分組實作流程</span> 作為提示詞情境，運用 AI 快速產出不同年段（如展開圖辨識、體積容積比較、成本與工時估算）的差異化學習單與評量規準。</p>
+              <button class="jump-slide-btn" style="margin-top:0.7rem;" data-slide="21">查看簡報對應頁 P.21 ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. C. 簡報模式與全螢幕白板 ==================== -->
+    <section class="tab-panel" id="tabDeck">
+      <div class="section-card">
+        <div class="deck-controls">
+          <div class="deck-btn-group">
+            <button class="secondary-btn" id="prevSlideBtn">◀ 上一頁</button>
+            <span id="slideCounterLabel" style="font-weight:800; padding:0 0.5rem;">1 / 21</span>
+            <button class="secondary-btn" id="nextSlideBtn">下一頁 ▶</button>
+            <span id="slideTitleBadge" class="pill-badge" style="margin-left:0.3rem;">創客魔法：從數學到手作的八音盒</span>
+          </div>
+
+          <div class="deck-btn-group">
+            <button class="secondary-btn" id="toggleNotesBtn" title="快捷鍵 N">📝 講稿備忘</button>
+            <button class="secondary-btn" id="toggleDrawBtn" title="快捷鍵 D 或 P">✏️ 畫筆白板</button>
+            <button class="primary-btn" id="fullscreenBtn">⛶ 全螢幕投影</button>
+          </div>
+        </div>
+
+        <div class="deck-viewport-box" id="deckViewportBox">
+          <img id="deckSlideImg" src="slides_img/slide_01.jpg" alt="簡報投影片" class="deck-slide-img" />
+          <canvas id="annotationCanvas" class="annotation-canvas"></canvas>
+
+          <!-- 微型畫筆工具列（全螢幕時自動貼齊底緣 5px 且平時半透明 0.38） -->
+          <div class="deck-drawing-toolbar" id="deckDrawingToolbar">
+            <button class="draw-btn active" data-tool="pen" title="手寫筆">✏️</button>
+            <button class="draw-btn" data-tool="highlighter" title="螢光筆">🖍️</button>
+            <button class="draw-btn" data-tool="line" title="直線">📏</button>
+            <button class="draw-btn" data-tool="arrow" title="箭頭">➡️</button>
+            <button class="draw-btn" data-tool="rect" title="矩形">⬜</button>
+            <button class="draw-btn" data-tool="circle" title="圓形">⭕</button>
+            <button class="draw-btn" data-tool="eraser" title="橡皮擦">🧽</button>
+            <span style="opacity:0.4;">|</span>
+            <button class="color-dot active" data-color="#ef4444" style="background:#ef4444;" title="紅"></button>
+            <button class="color-dot" data-color="#facc15" style="background:#facc15;" title="黃"></button>
+            <button class="color-dot" data-color="#22c55e" style="background:#22c55e;" title="綠"></button>
+            <button class="color-dot" data-color="#3b82f6" style="background:#3b82f6;" title="藍"></button>
+            <button class="color-dot" data-color="#ffffff" style="background:#ffffff;" title="白"></button>
+            <span style="opacity:0.4;">|</span>
+            <button class="draw-btn" data-width="3" title="細">細</button>
+            <button class="draw-btn active" data-width="6" title="中">中</button>
+            <button class="draw-btn" data-width="12" title="粗">粗</button>
+            <span style="opacity:0.4;">|</span>
+            <button class="draw-btn" id="undoDrawBtn" title="復原上一筆">↩️</button>
+            <button class="draw-btn" id="clearDrawBtn" title="清空畫布">🗑️</button>
+            <button class="draw-btn close-draw" id="closeDrawBtn" title="關閉畫筆 (Esc / D)">✕ 關閉</button>
+          </div>
+
+          <button class="wake-draw-pill" id="wakeDrawPill" title="喚醒畫筆 (D / P)">✏️ 畫筆</button>
+        </div>
+
+        <div class="deck-notes-box" id="deckNotesBox">
+          <strong>🎙️ 講者備忘：</strong><span id="deckNotesText"></span>
+        </div>
+
+        <div class="deck-thumbs" id="deckThumbs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QR 分享專區 ==================== -->
+    <section class="tab-panel" id="tabQR">
+      <div class="section-card">
+        <h2 class="section-title">📱 成果網站 QR 碼分享專區</h2>
+        <p class="section-desc">點選下方 QR 碼可高畫質燈箱放大至 330×330px，方便研習會場投影讓師長與學員手機即時掃描瀏覽。</p>
+        <div class="qr-grid">
+          <div class="qr-card">
+            <h3>🌐 GitHub Pages 官方公開網址</h3>
+            <div class="qr-img-wrap" onclick="openLightbox('qrcode.png', '掃描開啟 1151207 數學科八音盒成果網', true)">
+              <img src="qrcode.png" alt="成果網 QR Code" />
+            </div>
+            <div class="url-box" id="publicUrlText">https://yaoshuchin.github.io/1151207-math-geometry-musicbox/</div>
+            <button class="primary-btn" id="copyUrlBtn">📋 一鍵複製網址</button>
+          </div>
+
+          <div class="qr-card">
+            <h3>ℹ️ 使用與投影小提示</h3>
+            <p style="font-size:0.92rem; color:var(--text-muted); text-align:left;">
+              1. 本成果網採純前端靜態架構部署於 GitHub Pages，跨手機、平板與電腦免安裝即可瀏覽。<br /><br />
+              2. 簡報模式支援 <strong>⛶ 全螢幕投影</strong> 與底緣微型白板畫筆，按 <strong>D</strong> 或 <strong>P</strong> 可快速喚醒／關閉畫筆，按 <strong>Esc</strong> 優先收起畫筆。<br /><br />
+              3. 右上方可隨時調整 <strong>中／大／特大</strong> 字級與 <strong>四色情境布景</strong>，並開啟八音盒水晶音樂陪伴瀏覽。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    1151207 數學科－八音盒與立體展開圖｜跨域手作到 AI 生成數學教案｜主辦：南投國中｜講師：姚述勤
+  </footer>
+
+  <!-- 高畫質燈箱 Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-content" id="lightboxContent">
+      <button class="lightbox-close" id="lightboxCloseBtn" aria-label="關閉燈箱">✕</button>
+      <img id="lightboxImg" src="" alt="放大檢視" />
+      <p id="lightboxCaption" style="margin-top:0.65rem; font-weight:700; font-size:0.92rem;"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製網址到剪貼簿！</div>
+
+  <script src="slides_data.js"></script>
+  <script src="crystal_synth_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
